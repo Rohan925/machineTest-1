@@ -19,6 +19,8 @@ def single_food(request,id):
     FoodSerializer_obj = FoodSerializer(food_obj,many=False)
     food_json_data = FoodSerializer_obj.data
     return Response(food_json_data)
+
+
 @api_view(["POST"])
 def add_food(request,id):
     print(request.data)
@@ -29,4 +31,21 @@ def add_food(request,id):
         return Response("Food saved")
     return Response(FoodSerializer_obj.errors)
 
+
+@api_view(["POST"])
+def add_category(request,id):
+    print(request.data)
+    category_obj = Category.objects.get(id = id)
+    CategorySerializer_obj = CategorySerializer(data=request.data)
+    if CategorySerializer_obj.is_valid():
+        CategorySerializer_obj.save()
+        return Response("Food saved")
+    return Response(CategorySerializer_obj.errors)
+
+
+@api_view(["DELETE"])
+def delete_food(request,id):
+    food_obj = Food.objects.get(id = id )
+    food_obj.delete()
+    return Respons("Food deleted")
 
