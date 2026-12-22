@@ -26,7 +26,9 @@ urlpatterns = [
     path("category_add/<int:id>/",views.add_category),
     path("food_delete/<int:id>/",views.delete_food),
     path("category_delete/<int:id>/",views.delete_category),
-    
+    path("food_update/<int:id>/",views.update_food),
+    path("category_update/<int:id>/",views.update_category)
+
 
 
 ]
