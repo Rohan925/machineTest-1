@@ -47,5 +47,11 @@ def add_category(request,id):
 def delete_food(request,id):
     food_obj = Food.objects.get(id = id )
     food_obj.delete()
-    return Respons("Food deleted")
+    return Response("Food deleted")
+
+@api_view(["DELETE"])
+def delete_category(request,id):
+    category_obj = Category.objects.get(id = id)
+    category_obj.delete()
+    return Response("category deleted")
 
