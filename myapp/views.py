@@ -12,3 +12,10 @@ def all_foods(request):
     FoodSerializer_obj = FoodSerializer(food_data,many=True)
     food_json_data = FoodSerializer_obj.data
     return Response(food_json_data)
+
+@api_view(["GET"])
+def single_food(request,id):
+    food_obj = Food.objects.get(id = id )
+    FoodSerializer_obj = FoodSerializer(food_obj,many=False)
+    food_json_data = FoodSerializer_obj.data
+    return Response(food_json_data)
